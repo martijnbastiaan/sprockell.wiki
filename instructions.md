@@ -25,6 +25,7 @@ Branch (Rel 1) RegA
 |-------------|---------|---------|----------------------------------------------------------------------|
 | Read        | MemAddr |         | Send request to shared memory to fetch `a1`                          |
 | Write       | Reg     | MemAddr | Write `a1` to shared memory `a2`                                     |
+| Put         | PutType | Reg     | Write `a2` to stdout                                                 |
 | Receive     | Reg     |         | Block and wait for a message to arrive (from system / shared memory) |
 | Start       | Reg     | Reg     | Start Sprockell `a1` at instruction `a2`                             |
 | Stop        | Reg     |         | Stop Sprockell `a1`                                                  |
@@ -53,4 +54,5 @@ Branch (Rel 1) RegA
 |          | Or          | Bitwise OR                                                                                         |
 |          | Xor         | Bitwise XOR                                                                                        |
 |          | LShift      | Left shift                                                                                         |
-|          | RShift      | Right shift                                                                                        |
+|          | RShift      | Right shift                                                                                        | PutType  | Char        |
+|          | Int         |
