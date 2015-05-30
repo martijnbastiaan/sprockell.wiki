@@ -1,0 +1,6 @@
+Welcome to the Sprockell wiki! It consists of two main parts:
+
+* [Architecture](architecture)
+* [Instructions](instructions)
+
+The first will guide you through the design of the Sprockell by relating it to "real" hardware. The latter can be considered as a programing cheatsheet: a quick overview of the available instructions. 
