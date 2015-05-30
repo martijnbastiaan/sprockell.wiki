@@ -22,3 +22,32 @@
 | Receive     | Reg     |         | Block and wait for a message to arrive (from system / shared memory) |
 | Start       | Reg     | Reg     | Start Sprockell `a1` at instruction `a2`                             |
 | Stop        | Reg     |         | Stop Sprockell `a1`                                                  |
+
+# Types
+| Type     | Resolves to | Description                                                                                        |
+|----------|-------------|----------------------------------------------------------------------------------------------------|
+| Reg      | *Register*  | [Architecture#Registers](https://github.com/martijnbastiaan/sprockell/wiki/architecture#registers) |
+| MemAddr  | Addr Int    | Local or shared memory address `Int`                                                               |
+|          | Deref Reg   | Local or shared memory address stored at `Reg`                                                     |
+| Target   | Abs Int     | Instruction `Int`                                                                                  |
+|          | Rel Int     | Current program counter *plus* `Int`                                                               |
+|          | Ind Reg     | Instruction number stored at `Reg`                                                                 |
+| UnaryOp  | Id          | Identity                                                                                           |
+|          | Incr        | Increment with one                                                                                 |
+|          | Decr        | Decrement with one                                                                                 |
+|          | Neg         | Negate                                                                                             |
+|          | Not         | If value is zero, then 1 else 0                                                                    |
+| BinaryOp | Add         | Add                                                                                                |
+|          | Sub         | Subtract                                                                                           |
+|          | Mul         | Multiply                                                                                           |
+|          | Div         | Divide                                                                                             |
+|          | Mod         | Modulo                                                                                             |
+|          | Equal       | Equals                                                                                             |
+|          | NEq         | Not equals                                                                                         |
+|          | Gt          | Greater than                                                                                       |
+|          | Lt          | Lesser than                                                                                        |
+|          | And         | Bitwise AND                                                                                        |
+|          | Or          | Bitwise OR                                                                                         |
+|          | Xor         | Bitwise XOR                                                                                        |
+|          | LShift      | Left shift                                                                                         |
+|          | RShift      | Right shift                                                                                        |
