@@ -54,5 +54,6 @@ Branch (Rel 1) RegA
 |          | Or          | Bitwise OR                                                                                         |
 |          | Xor         | Bitwise XOR                                                                                        |
 |          | LShift      | Left shift                                                                                         |
-|          | RShift      | Right shift                                                                                        | PutType  | Char        |
-|          | Int         |
+|          | RShift      | Right shift                                                                                        |
+| PutType  | Char        |                                                                                                    |
+|          | Int         |                                                                                                    |
