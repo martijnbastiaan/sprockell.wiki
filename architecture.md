@@ -18,6 +18,11 @@ Because the stack is stored in the local memory of a Sprockell, it can (and will
 | PC                      | Program counter
 | SP                      | Stack pointer. Points to the top of the stack.
 | SPID                    | Sprockell ID. Only meaningful when deploying multiple Sprockells.
-| RegA, RebB, ..., RegE   | Registers available for user data
+| RegA, RegB, ..., RegE   | Registers available for user data
 
 # Multiple Sprockells
+Multiple Sprockells are deployed by tying them together using shared memory. A single Sprockell communicates with the shared memory by using a bus, which is shown as dotted box in the first image on this page. A request to the shared memory has to pass through the a queue, the shared memory scheduler and on its way back again through a queue. All in all, the diagram looks like (with one Sprockell explicitly drawn):
+
+![](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/shmem.svg?cachebust)
+
+The extra layer in between (system), in addition to passing messages to the shared memory, implements power management and I/O to stdin / stdout. [Instructions](../instructions) explains how to use these concepts from a user point of view.
