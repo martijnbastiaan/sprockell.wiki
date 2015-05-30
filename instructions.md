@@ -1,10 +1,17 @@
+# Quick examples
+```haskell
+Const 5 RegA
+CalcUnary Neg RegA RegB
+Branch (Rel 1) regA
+```
+
 # Local instructions
 
 | Instruction | a1       | a2      | a3  | a4  | Description                                    |
 |-------------|----------|---------|-----|-----|------------------------------------------------|
 | Const       | Int      | Reg     |     |     | Store value `a1` at `a2`                       |
-| UnaryOp     | Operator | Reg     | Reg |     | Store result of operator on `a2` in `a3`       |
-| BinaryOp    | Operator | Reg     | Reg | Reg | Store result of operator on `a2`, `a3` in `a4` |
+| CalcUnary   | UnOp     | Reg     | Reg |     | Store result of operator on `a2` in `a3`       |
+| CalcBinary  | BinOp    | Reg     | Reg | Reg | Store result of operator on `a2`, `a3` in `a4` |
 | Load        | MemAddr  | Reg     |     |     | Load from address `a1`, store at `a2`          |
 | Store       | Reg      | MemAddr |     |     | Store `a1` at `a2`                             |
 | Branch      | Target   | Reg     |     |     | Jump to `a2` if value at `a1` is not zero      |
@@ -32,12 +39,12 @@
 | Target   | Abs Int     | Instruction `Int`                                                                                  |
 |          | Rel Int     | Current program counter *plus* `Int`                                                               |
 |          | Ind Reg     | Instruction number stored at `Reg`                                                                 |
-| UnaryOp  | Id          | Identity                                                                                           |
+| UnOp  | Id          | Identity                                                                                           |
 |          | Incr        | Increment with one                                                                                 |
 |          | Decr        | Decrement with one                                                                                 |
 |          | Neg         | Negate                                                                                             |
 |          | Not         | If value is zero, then 1 else 0                                                                    |
-| BinaryOp | Add         | Add                                                                                                |
+| BinOp | Add         | Add                                                                                                |
 |          | Sub         | Subtract                                                                                           |
 |          | Mul         | Multiply                                                                                           |
 |          | Div         | Divide                                                                                             |
