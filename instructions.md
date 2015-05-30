@@ -2,7 +2,7 @@
 ```haskell
 Const 5 RegA
 CalcUnary Neg RegA RegB
-Branch (Rel 1) regA
+Branch (Rel 1) RegA
 ```
 
 # Local instructions
