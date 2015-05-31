@@ -33,7 +33,7 @@ Instead, you may wait on a reply by using the following instruction:
 
 | Instruction | a1      | Description                                                          |
 |-------------|---------|----------------------------------------------------------------------|
-| Receive     | Reg     | Block and wait for a message to arrive (from system / shared memory) |
+| Receive     | Reg     | Block and wait for a message to arrive (from system / shared memory). Store the result in `a1` |
 
 At last, the following instructions do not send a reply:
 
