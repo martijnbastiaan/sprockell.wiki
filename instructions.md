@@ -21,12 +21,26 @@ Branch (Rel 1) RegA
 | EndProg     |          |         |     |     | Terminate program                              |
 
 # System instructions
+System instructions communicate with the external system (or shared memory). The following instructions
+send a request, but do not wait for the system to reply.
+
+| Instruction | a1      | Description                                                          |
+|-------------|---------|----------------------------------------------------------------------|
+| Read        | MemAddr | Send request to shared memory to fetch `a1`                          |
+| Get         |         | Read single char from stdin. Returns -1 if no input was ready        |
+
+Instead, you may wait on a reply by using the following instruction:
+
+| Instruction | a1      | Description                                                          |
+|-------------|---------|----------------------------------------------------------------------|
+| Receive     | Reg     | Block and wait for a message to arrive (from system / shared memory) |
+
+At last, the following instructions do not send a reply:
+
 | Instruction | a1      | a2      | Description                                                          |
 |-------------|---------|---------|----------------------------------------------------------------------|
-| Read        | MemAddr |         | Send request to shared memory to fetch `a1`                          |
-| Write       | Reg     | MemAddr | Write `a1` to shared memory `a2`                                     |
 | Put         | PutType | Reg     | Write `a2` to stdout                                                 |
-| Receive     | Reg     |         | Block and wait for a message to arrive (from system / shared memory) |
+| Write       | Reg     | MemAddr | Write `a1` to shared memory `a2`                                     |
 | Start       | Reg     | Reg     | Start Sprockell `a1` at instruction `a2`                             |
 | Stop        | Reg     |         | Stop Sprockell `a1`                                                  |
 
