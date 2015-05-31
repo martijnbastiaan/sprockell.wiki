@@ -22,7 +22,9 @@ Branch (Rel 1) RegA
 
 # System instructions
 System instructions communicate with the external system (or shared memory). The following instructions
-send a request, but do not wait for the system to reply.
+send a request, but do not wait for the system to reply. Note that you can use this to issue multiple
+requests, and wait for their replies later on. Do keep in mind that inputs are non-buffered. That is,
+if you miss a reply by not waiting for an answer with `Receive` the message is lost forever.
 
 | Instruction | a1      | Description                                                          |
 |-------------|---------|----------------------------------------------------------------------|
