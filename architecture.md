@@ -25,4 +25,21 @@ Multiple Sprockells are deployed by tying them together using shared memory. A s
 
 ![](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/shmem.svg?cachebust2)
 
-The extra layer in between (system), in addition to passing messages to the shared memory, implements power management and I/O to stdin / stdout. [Instructions](../instructions) explains how to use these concepts from a user point of view.
+The I/O mapper maps addresses to their respective I/O devices. The following addresses exist:
+
+| From   | To (inclusive)     | Description
+|--------|--------------------|-------------------------------------------------
+| 0      | 0xFF               | Shared memory
+| 0x100  | 0x100              | Stdin / stdio
+
+For example, one could write to stdout by issuing:
+
+```haskell
+Write RegA (Addr 0x100)
+```
+
+while writing to address 127 (dec) of the shared memory would look like:
+
+```haskell
+Write RegA (Addr 0x7F)
+```
