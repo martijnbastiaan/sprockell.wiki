@@ -12,20 +12,24 @@ Because the stack is stored in the local memory of a Sprockell, it can (and will
 
 
 ## Registers
+Each Sprockell has a number of registers with the following names (indexes):
+
 | Register                | Description
 | ----------------------- |---------------------------------------------
-| Zero                    | Always zero (even after writing to it)
+| Zero                    | Contains always the value zero (even after writing to it)
 | PC                      | Program counter
 | SP                      | Stack pointer. Points to the top of the stack.
-| SPID                    | Sprockell ID. Only meaningful when deploying multiple Sprockells.
+| SPID                    | Contains the Sprockell ID. Only meaningful when deploying multiple Sprockells.
 | RegA, RegB, ..., RegE   | Registers available for user data
 
 # Multiple Sprockells
+***jk: hier moet wat herschreven worden (o.a.: no bus? En: het plaatje gaat veranderen?)
+
 Multiple Sprockells are deployed by tying them together using shared memory. A single Sprockell communicates with the shared memory by using a bus, which is shown as dotted box in the first image on this page. A request to the shared memory has to pass through the a queue, the shared memory scheduler and on its way back again through a queue. All in all, the diagram looks like (with one Sprockell explicitly drawn):
 
 ![](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/shmem.svg?cachebust2)
 
-The I/O mapper maps addresses to their respective I/O devices. The following addresses exist:
+The I/O mapper maps addresses to their respective I/O devices. The following addresses (hexadecimal) exist:
 
 | From   | To (inclusive)     | Description
 |--------|--------------------|-------------------------------------------------
