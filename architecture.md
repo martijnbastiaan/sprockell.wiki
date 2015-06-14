@@ -42,15 +42,15 @@ Multiple Sprockells are deployed by tying them together using shared memory. A s
 
 The I/O mapper maps addresses to their respective I/O devices. The following addresses (hexadecimal) exist:
 
-| From   | To (inclusive)     | Description
-|--------|--------------------|-------------------------------------------------
-| 0      | 0xFF               | Shared memory
-| 0x100  | 0x100              | Stdin / stdio
+| From       | To (inclusive)     | Description
+|------------|--------------------|-------------------------------------------------
+| 0          | 0xFFFFFF           | Shared memory
+| 0x1000000  | 0x1000000          | Stdin / stdio
 
 For example, one could write to stdout by issuing:
 
 ```haskell
-Write RegA (Addr 0x100)
+Write RegA (Addr 0x1000000)
 ```
 
 while writing to address 127 (dec) of the shared memory would look like:
@@ -58,3 +58,5 @@ while writing to address 127 (dec) of the shared memory would look like:
 ```haskell
 Write RegA (Addr 0x7F)
 ```
+
+Note that the default shared memory size is thus 16 MiB (16.7 MB).
