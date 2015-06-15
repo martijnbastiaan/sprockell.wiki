@@ -15,12 +15,12 @@ As usual, the Sprockell fetches an instruction from the program memory and passe
 
 ![Sprockell layout](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/sprockell.nostore.svg?test=abc)
 
+Surely these lines/wires cannot hold _no_ values, as this makes no sense in hardware (a signal is either one or zero, but not 'nothing'). A simple solution would be to let each component take another signal to indicate whether they should be active or not. This however is expensive (in terms of hardware costs) and therefore not feasible. Instead, each component emits 'default' values. The ALU writes to register zero, and XORs with zero for example.
+
 ## Stack
 Because the stack is stored in the local memory of a Sprockell, it can (and will!) cause collisions with other data stored there if it grows too large. By convention, the stack starts at the highest address of the memory (default:127) and grows down until it reaches the smallest (0). Obviously, beyond this point no guarantees can be given about the behaviour of the Sprockell.
 
-![Sprockell stack](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/memory.svg)
-
-Surely these lines/wires cannot hold _no_ values, as this makes no sense in hardware (a signal is either one or zero, but not 'nothing'). A simple solution would be to let each component take another signal to indicate whether they should be active or not. This however is expensive (in terms of hardware costs) and therefore not feasible. Instead, each component emits 'default' values. The ALU writes to register zero, and XORs with zero for example.
+![Sprockell stack](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/memory.svg?cache)
 
 ## Registers
 Each Sprockell has a number of registers with the following names (indexes):
