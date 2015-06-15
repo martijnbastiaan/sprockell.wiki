@@ -7,6 +7,7 @@ Branch (Rel 1) RegA
 ```
 
 # Local instructions
+Local instructions act on the local memory and registers only.
 
 | Instruction | a1       | a2      | a3  | a4  | Description                                    |
 |-------------|----------|---------|-----|-----|------------------------------------------------|
