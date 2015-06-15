@@ -7,7 +7,7 @@ debug :: SystemState -> String
 debug _ = "Hello world!\n"
 ```
 
-For a program consisting of two instructions this would print "Hello world" twice. More complex debugging functions can use pattern matches on SystemState to add breakpoints on specific system states. 
+For a program consisting of two instructions this would print "Hello world" twice. More complex debugging functions can use pattern matches on SystemState to add breakpoints on specific system states. (Various example programs use this functionality, make sure to look there!)
 
 For more powerful debugging features you might want to change the debug signature to `SystemState -> IO ()`. You'd need to change signatures in `System.hs` accordingly, of course. From that point you can use real (blocking) breakpoints:
 
