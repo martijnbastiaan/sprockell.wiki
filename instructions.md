@@ -35,6 +35,8 @@ if you miss a reply by not waiting for an answer with `Receive` the message is l
 
 
 # Types
+The types mentioned in the table below can be used in the instructions above. For example, 'MemAddr' can either expand to 'Addr Int' or 'Deref Reg' (which can further expand to `Addr 3` or `Deref RegB`).
+
 | Type     | Resolves to | Description                                                                                        |
 |----------|-------------|----------------------------------------------------------------------------------------------------|
 | Reg      | *Register*  | [Architecture#Registers](https://github.com/martijnbastiaan/sprockell/wiki/architecture#registers) |
