@@ -34,11 +34,9 @@ Each Sprockell has a number of registers with the following names (indexes):
 | RegA, RegB, ..., RegE   | Registers available for user data
 
 # Multiple Sprockells
-***jk: hier moet wat herschreven worden (o.a.: no bus? En: het plaatje gaat veranderen?)
-
 Multiple Sprockells are deployed by tying them together using shared memory. A single Sprockell communicates with the shared memory by using a bus, which is shown as dotted box in the first image on this page. A request to the shared memory has to pass through the a queue, the shared memory scheduler and on its way back again through a queue. All in all, the diagram looks like (with one Sprockell explicitly drawn):
 
-![](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/shmem.svg?cachebust2)
+![](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/shmem.svg?cachebust3)
 
 The I/O mapper maps addresses to their respective I/O devices. The following addresses (hexadecimal) exist:
 
