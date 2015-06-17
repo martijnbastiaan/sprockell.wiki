@@ -1,3 +1,5 @@
+**University of Twente students: the slides concerning the Sprockell can be found on Blackboard or over [here](https://www.hmbastiaan.nl/martijn/onderwijs/Sprockell/Sprockell.pdf).**
+
 # Single Sprockell
 Like almost all processors, Sprockell deploys a decoder to split its given instruction into its components. These components are guaranteed to complete in one cycle, and their results will be used to either write to local memory, shared memory and registers. The diagram below illustrates how these components are (roughly) tied together:
 
