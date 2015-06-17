@@ -15,7 +15,7 @@ Local instructions act on the local memory and registers only.
 | Compute     | Operator | Reg     | Reg | Reg | Store result of operator on `a2`, `a3` in `a4` |
 | Load        | MemAddr  | Reg     |     |     | Load from address `a1`, store at `a2`          |
 | Store       | Reg      | MemAddr |     |     | Store `a1` at `a2`                             |
-| Branch      | Target   | Reg     |     |     | Jump to `a1` if value at `a2` is not zero      |
+| Branch      | Reg      | Target  |     |     | Jump to `a2` if value at `a1` is not zero      |
 | Jump        | Target   |         |     |     | Jump to `a1`                                   |
 | Push        | Reg      |         |     |     | Push `a1` to top of the stack                  |
 | Pop         | Reg      |         |     |     | Pop from stack and store result at `a1`        |
