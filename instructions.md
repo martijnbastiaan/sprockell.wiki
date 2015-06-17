@@ -32,7 +32,8 @@ if you miss a reply by not waiting for an answer with `Receive` the message is l
 |-------------|---------|---------|------------------------------------------------------------------------------------------------|
 | Read        | MemAddr |         | Send request to shared memory to fetch `a1`                                                    |
 | Receive     | Reg     |         | Block and wait for a message to arrive (from system / shared memory). Store the result in `a1` |
-| Write       | Reg     | MemAddr | Write `a1` to shared memory `a2`                                                               |
+| Write       | Reg     | MemAddr | Write `a1` to shared memory `a2`                       |
+| TestAndSet  | MemAddr |         | If `a1` contained a one, do nothing and return zero. If it was zero, write one and return one. |
 
 
 # Types
