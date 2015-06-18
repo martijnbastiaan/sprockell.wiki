@@ -3,7 +3,7 @@
 Const 5 RegA
 Compute Add RegA RegB RegC
 Write RegA (Addr 0xFF)
-Branch (Rel 1) RegA
+Branch RegA (Rel 1)
 ```
 
 # Local instructions
